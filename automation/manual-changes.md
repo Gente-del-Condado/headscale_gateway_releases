@@ -1,11 +1,40 @@
 # Cambios de Headscale Gateway
 
-## Mantenimiento posterior a 1.4.17
+## 1.4.20
 
-- Diagnóstico de instalación por etapa y código HTTP, sin revelar credenciales.
+- Añade Acerca de → Donativos con el enlace público de Gente del Condado en Ko-fi,
+  compartido por todas las plataformas y traducido al inglés.
+- El donativo se abre en la página externa; no se cargan widgets de terceros ni
+  se guardan credenciales o datos de pago en el Gateway.
+- Conserva las protecciones de plataforma, la firma Android y las actualizaciones
+  que mantienen configuración y datos. Play Store permanece solo preparado.
 
-- Retención automática de dos versiones completas en GitHub y temporizador local para Forgejo.
-- Protección de todos los fuentes reutilizables Electron, versiones pendientes y referencias Git.
+## 1.4.19
+
+- Refuerza el servicio sin privilegios de Debian, Fedora y YunoHost: capacidades
+  vacías, restricciones de namespaces, llamadas al núcleo y memoria W^X;
+  conserva SQLite, NSS, TLS y sockets Unix/IP/netlink.
+- Android autoriza las descargas con una capacidad por documento local, revocada
+  al navegar, en lugar de confiar en un origen declarado por JavaScript.
+  Conserva exportaciones, firma y datos de la aplicación.
+- Flatpak comprueba el panel loopback sin proxies ni redirecciones; mantiene
+  únicamente el permiso de red y los portales del escritorio.
+- Añade pruebas repetibles y documentación de las protecciones y sus límites.
+  Play Store permanece solo preparado.
+
+## 1.4.18
+
+- Perfil AppArmor propio para el complemento Home Assistant, en modo estricto,
+  con clasificación 7/8 comprobada en HAOS amd64 y aarch64 emulado.
+- Restringe ejecución y escritura a los programas y directorios necesarios;
+  conserva red LAN, multicast, Ingress, VPN, certificados y datos del Gateway.
+- Desactiva la caché de Python sobre los programas de solo lectura.
+- Añade aceptación repetible de AppArmor, SSO/CSRF, copias y exportación;
+  documenta conservación de claves y opciones tras reiniciar y apagar/encender.
+- La guía de Home Assistant consulta el puerto web real de cada instalación.
+- Conserva firma Android, licencias y reutilización de fuentes Electron.
+  Play Store continúa solo preparado; no se envía ninguna aplicación a la tienda.
+
 
 ## 1.4.17
 

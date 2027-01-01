@@ -39,7 +39,7 @@ control público y activa la compilación y publicación sin lanzar flujos a man
 | Necesidad | Descarga |
 | --- | --- |
 | Gateway completo en PC | [Última release de Gateway](https://github.com/Gente-del-Condado/headscale_gateway_releases/releases/latest): DEB/RPM para Debian/Fedora, Flatpak o archivos del motor para Windows/Linux/macOS |
-| Android | `headscale-gateway-release.apk` de esa release, con la firma estable |
+| Android | `headscale-gateway-release.apk` de esa release, con la firma estable; también en la [tienda F-Droid propia](https://github.com/Gente-del-Condado/Mis_app_fdroid) |
 | Bandeja opcional | `gateway-tray-linux-x64.tar.gz` o `gateway-tray-windows-x64.zip`; requiere un Gateway en funcionamiento |
 | Fuentes del proyecto | `headscale-gateway-fuentes-publicos-VERSION.zip` y `headscale-gateway-go-sources-VERSION.tar.gz` de la misma entrega |
 | Fuentes de Electron y dependencias | Release `desktop-sources-electron-VERSION-HUELLA`, enlazada desde las notas y `legal/PUBLIC-SOURCES.json` de la bandeja |
@@ -208,3 +208,9 @@ DNS de la Tailnet, restricciones OIDC, registros dinámicos y observación de no
 Consulta [Control de Headscale](docs/CONTROL_HEADSCALE.md) para registrar el ayudante
 local, delegar permisos y conocer sus límites. Todas las plataformas comparten la
 interfaz; YunoHost añade su adaptación de instalación.
+
+## Protecciones de la plataforma
+
+Consulta las [protecciones y sus límites](docs/SEGURIDAD_PLATAFORMAS.md): aislamiento del servicio,
+autorización del contenedor Android y permisos Flatpak. Las actualizaciones
+conservan los datos y la identidad; no requieren desactivar protecciones del sistema.

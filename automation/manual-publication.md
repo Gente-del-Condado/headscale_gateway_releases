@@ -52,6 +52,22 @@ o las guías del principal. No se mueve una etiqueta para corregir automatizaci�
 Una publicación parcial requiere revisar los resultados originales y completar
 su recuperación; no recompilar para sustituir archivos ya distribuidos.
 
+### Compatibilidad del entorno de pruebas de Home Assistant
+
+Las matrices Core 2026.10.4 y 2026.11.0 usan `habluetooth==7.1.2`, igual que
+sus manifiestos oficiales de Bluetooth. La restricción figura tanto en los
+requisitos de pruebas como en el workflow público: este último también debe
+poder verificar etiquetas publicadas antes de fijar esa dependencia. No se
+saltan las fixtures ni se cambian los fuentes de una etiqueta ya publicada.
+
+La primera ejecución programada de 1.4.21 detectó una incompatibilidad del
+entorno descargado, antes de ejecutar los casos de la integración. También
+detectó que la imagen Debian conservaba un Go anterior al mínimo del motor;
+ahora su etiqueta se obtiene de `src/go.mod`, sin descargar otro compilador
+durante la prueba. La corrección
+del controlador vuelve a activar el recorrido por su evento `push` habitual;
+no requiere mover la etiqueta, lanzar ni reintentar un flujo manualmente.
+
 ### Secretos del control público
 
 Los siguientes secretos se guardan en Actions de **headscale_gateway_releases**:
@@ -124,7 +140,19 @@ nginx/NSS en contenedor son complementarias; no equivalen a repetir package_chec
 o la actualización de una instalación real con datos y secretos. No ejecutes
 máquinas virtuales ni compilaciones grandes en el Linux del usuario.
 
-## PiVigia y JackSignal
+## Cierre de credenciales de la tienda
+
+JackSignal y PiVigia ya se consumen desde sus públicos, con lectura anónima y
+GITHUB_TOKEN del destino. Se retira `sync-forgejo.yml` de Mis_app_ha y de esta
+plantilla; `FORGEJO_APPS_READ_TOKEN` y `DISTRIBUTION_TOKEN` de la tienda dejan de
+ser necesarios. PGM usa también su consumidor público autónomo.
+
+Gateway conserva `PUBLICATION_TOKEN`: sus seis destinos y la retención todavía
+lo requieren. No revocar la firma Android, el índice F-Droid ni accesos de copias.
+Las claves SSH de espejos privados y sus tokens exclusivos de lectura siguen
+vigentes. La CI privada permanece desactivada.
+
+## PiVigia y JackSignal (recorrido histórico sustituido)
 
 Forgejo conserva los dos principales privados y GitHub sus espejos. La tienda
 pública consulta el SHA de main y ejecuta calidad sin credenciales antes de
