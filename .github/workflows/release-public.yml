@@ -84,7 +84,11 @@ jobs:
           python3 tools/check_deployment.py
       - name: Comprobar motor en Debian 12
         working-directory: source
-        run: docker run --rm --cpus 2 --memory 3g -e GOMAXPROCS=2 -e GOMEMLIMIT=2GiB -v "$PWD:/workspace" -w /workspace/src golang:1.27.4-bookworm sh -ec 'go test -p 2 ./...; go build -buildvcs=false -o /tmp/headscale-gateway .; /tmp/headscale-gateway --help'
+        run: |
+          # El contenedor debe usar el mismo compilador que exige el motor.
+          GO_VERSION="$(awk '$1 == "go" {print $2; exit}' src/go.mod)"
+          [[ "$GO_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          docker run --rm --cpus 2 --memory 3g -e GOMAXPROCS=2 -e GOMEMLIMIT=2GiB -v "$PWD:/workspace" -w /workspace/src "golang:${GO_VERSION}-bookworm" sh -ec 'go test -p 2 ./...; go build -buildvcs=false -o /tmp/headscale-gateway .; /tmp/headscale-gateway --help'
       - name: Validar complemento Home Assistant y proxy SSO YunoHost
         working-directory: source
         run: |
@@ -147,7 +151,9 @@ jobs:
           EXPECTED_HA_VERSION: ${{ matrix.version }}
           REQUIREMENTS: ${{ matrix.requirements }}
         run: |
-          pip install -r "tests/homeassistant/requirements-$REQUIREMENTS.txt"
+          # Mantiene también las etiquetas ya publicadas, sin cambiar sus fuentes.
+          # Core 2026.10.4 y 2026.11.0 fijan habluetooth 7.1.2 en su manifiesto.
+          pip install -r "tests/homeassistant/requirements-$REQUIREMENTS.txt" habluetooth==7.1.2
           pip check
           python -c 'import os; from homeassistant.const import __version__; assert __version__ == os.environ["EXPECTED_HA_VERSION"], __version__'
           pytest -q -c tests/homeassistant/pytest.ini tests/homeassistant
